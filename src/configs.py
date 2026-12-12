@@ -3,11 +3,7 @@ import logging
 
 from logging.handlers import RotatingFileHandler
 
-from constants import PRETTY, FILE, LOG_DIR, LOG_FILE
-
-
-LOG_FORMAT = '"%(asctime)s - [%(levelname)s] - %(message)s"'
-DT_FORMAT = '%d.%m.%Y %H:%M:%S'
+from constants import PRETTY, FILE, LOG_DIR, LOG_FILE, LOG_FORMAT, DT_FORMAT
 
 
 def configure_argument_parser(available_modes):

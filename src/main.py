@@ -39,10 +39,12 @@ def whats_new(session):
             soup = get_soup(session, version_link)
             h1 = find_tag(soup, 'h1')
             dl = find_tag(soup, 'dl')
-            dl_text = dl.text.replace('\n', ' ')
-            results.append((version_link, h1.text, dl_text))
         except (RequestException, ParserFindTagException) as error:
             errors.append(f'{version_link}: {error}')
+            continue
+
+        dl_text = dl.text.replace('\n', ' ')
+        results.append((version_link, h1.text, dl_text))
 
     for error_message in errors:
         logging.error(error_message)
@@ -63,7 +65,7 @@ def latest_versions(session):
             a_tags = ul.find_all('a')
             break
     else:
-        raise Exception('Ничего не нашлось')
+        raise ParserFindTagException('Не найден раздел All versions')
 
     results = [('Ссылка на документацию', 'Версия', 'Статус')]
     pattern = r'Python (?P<version>\d\.\d+) \((?P<status>.*)\)'
@@ -156,7 +158,7 @@ def pep(session):
 
             if status not in expected_status:
                 mismatches.append(
-                    f'Несовпадающие статусы:\n'
+                    'Несовпадающие статусы:\n'
                     f'{pep_url}\n'
                     f'Статус в карточке: {status}\n'
                     f'Ожидаемые статусы: {list(expected_status)}'
